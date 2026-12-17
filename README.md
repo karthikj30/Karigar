@@ -5,6 +5,57 @@
 
 An innovative platform that bridges traditional Indian craftsmanship with modern AI technology, helping local artisans reach new digital audiences and preserve cultural heritage.
 
+<!-- ARCH-OVERVIEW:START -->
+## 🏗️ Architecture at a Glance
+
+**Live app:** [karigar-7ngk.onrender.com](https://karigar-7ngk.onrender.com) (Render free tier, may take ~30 s to wake)
+
+### Architecture diagram
+
+```mermaid
+flowchart LR
+    A["Artisans"] --> UI
+    B["Buyers"] --> UI
+    UI["Frontend<br/>Bootstrap 5 · vanilla JS · Google Maps"] --> APP["Flask API (app.py)<br/>profiles · posts · follow · chat"]
+    APP --> GEM["Google Gemini 1.5 Flash<br/>story · design ideas · video script · drawing analysis"]
+    APP --> TTS["Google Cloud Text-to-Speech<br/>voice stories"]
+    APP --> FS[("Cloud Firestore<br/>artisans · posts · messages")]
+    APP --> MAPS["Google Maps API<br/>artisan map"]
+    APP --> DEP["Docker → Cloud Build → Cloud Run / App Engine<br/>(also Render)"]
+```
+
+### Basic workflow
+
+1. An artisan signs up and creates a profile with their craft, photos and location.
+2. **Gemini** helps them market their work: it writes the story behind a product, suggests design improvements, drafts a short video script and describes uploaded drawings.
+3. **Text-to-Speech** turns the story into audio in the artisan's language.
+4. Buyers find artisans on a **map**, follow them and chat directly.
+5. Profiles, posts and messages are stored in **Firestore**.
+
+### Tech stack
+
+| Layer | Technologies |
+|---|---|
+| Backend | Python, Flask, Flask-CORS, Gunicorn, Pillow |
+| AI | Google Gemini (`gemini-1.5-flash`, `google-generativeai`) |
+| Voice | Google Cloud Text-to-Speech |
+| Database | Google Cloud Firestore |
+| Maps | Google Maps JavaScript API, `googlemaps` |
+| Frontend | HTML, Bootstrap 5, vanilla JavaScript |
+| Deployment | Docker, Google Cloud Build, Cloud Run / App Engine, Render |
+
+### Algorithms & models
+
+| Algorithm / model | Purpose |
+|---|---|
+| **Gemini 1.5 Flash** (prompted generation) | Product stories, design suggestions, video scripts, image prompts |
+| **Gemini multimodal input** | Analyses an uploaded drawing or product photo |
+| **Neural text-to-speech** (Google Cloud TTS) | Spoken product stories |
+| **Profile search + follow graph** | Discover and follow artisans |
+
+No model is trained in this project.
+<!-- ARCH-OVERVIEW:END -->
+
 ## 🌟 Features
 ![WhatsApp Image 2025-09-21 at 21 37 32_ba37b559](https://github.com/user-attachments/assets/9c14525f-02c2-4d9e-acd6-44b7e90e0f3f)
 
